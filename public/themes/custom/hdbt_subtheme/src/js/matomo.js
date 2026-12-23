@@ -3,11 +3,10 @@
     // Load Matomo only if statistics cookies are allowed.
     if (Drupal.cookieConsent.getConsentStatus(['statistics'])) {
       // Matomo Tag Manager
-      /** biome-ignore lint/suspicious/noAssignInExpressions: @todo UHF-12501 */
-      const _mtm = (window._mtm = window._mtm || []);
+      window._mtm = window._mtm || [];
+      const _mtm = window._mtm;
       _mtm.push({
-        /** biome-ignore lint/complexity/useDateNow: @todo UHF-12501 */
-        'mtm.startTime': new Date().getTime(),
+        'mtm.startTime': Date.now(),
         event: 'mtm.Start',
       });
       const d = document;
